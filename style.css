@@ -1,0 +1,351 @@
+/* ===== root vars ===== */
+:root {
+  --bg-deep:#0a0a1a;
+
+  --bg-surface: rgba(255,255,255,0.04);
+  --bg-glass: rgba(255,255,255,0.06);
+  --bg-glass-hover: rgba(255,255,255,0.10);
+  --bg-glass-active: rgba(255,255,255,0.14);
+
+  --accent:#6c63ff;
+  --accent-glow: rgba(108, 99, 255, 0.35);
+
+  /* operator colors */
+  --operator-bg: rgba(108,99,255,0.15);
+  --operator-hover: rgba(108,99,255,0.25);
+  --operator-text:#a89dff;
+
+  /* equals gradient */
+  --equals-from:#6c63ff;
+  --equals-to:#e942f5;
+
+  /* utility */
+  --utility-bg: rgba(255,107,107,0.12);
+  --utility-hover: rgba(255,107,107,0.22);
+  --utility-text:#ff6b6b;
+
+  --text-primary:#f0f0f5;
+  --text-secondary: rgba(240,240,245,0.5);
+  --text-muted: rgba(240,240,245,0.25);
+
+  --border: rgba(255,255,255,0.07);
+
+  --radius-lg:24px;
+  --radius-md:16px;
+  --radius-sm:12px;
+
+  --shadow-glow:0 8px 32px rgba(108,99,255,0.15);
+  --transition:0.2s cubic-bezier(0.4,0,0.2,1);
+
+  --font:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* basic reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  font-size:16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body{
+  font-family:var(--font);
+  background:var(--bg-deep);
+  color:var(--text-primary);
+
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+  position:relative;
+}
+
+/* floating bg blobs */
+.bg-orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:0.5;
+  pointer-events:none;
+  z-index:0;
+}
+
+.bg-orb--1{
+  width:420px;
+  height:420px;
+  background: radial-gradient(circle,#6c63ff 0%,transparent 70%);
+  top:-10%;
+  left:-8%;
+  animation:orbit-1 14s ease-in-out infinite alternate;
+}
+
+.bg-orb--2{
+  width:350px;
+  height:350px;
+  background: radial-gradient(circle,#e942f5 0%,transparent 70%);
+  bottom:-12%;
+  right:-6%;
+  animation:orbit-2 16s ease-in-out infinite alternate;
+}
+
+.bg-orb--3{
+  width:280px;
+  height:280px;
+  background: radial-gradient(circle,#42d4f5 0%,transparent 70%);
+  top:50%;
+  left:60%;
+  animation:orbit-3 12s ease-in-out infinite alternate;
+}
+
+/* tiny motion */
+@keyframes orbit-1 {
+  to { transform: translate(60px,80px) scale(1.1); }
+}
+@keyframes orbit-2 {
+  to { transform: translate(-50px,-60px) scale(1.15); }
+}
+@keyframes orbit-3 {
+  to { transform: translate(-40px,50px) scale(0.9); }
+}
+
+/* calculator card */
+.calculator{
+  position:relative;
+  z-index:1;
+
+  width:100%;
+  max-width:380px;
+
+  padding:24px;
+  border-radius:var(--radius-lg);
+
+  background:var(--bg-glass);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-glow), 0 2px 60px rgba(0,0,0,0.45);
+
+  animation:calc-enter 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+
+@keyframes calc-enter{
+  from{
+    opacity:0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* display */
+.display{
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+
+  border-radius:var(--radius-md);
+  padding:20px 24px;
+  margin-bottom:20px;
+
+  min-height:100px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-end;
+
+  gap:6px;
+  overflow:hidden;
+  word-break:break-all;
+}
+
+.display__expression{
+  font-size:0.9rem;
+  color:var(--text-secondary);
+  min-height:1.2em;
+}
+
+.display__current{
+  font-size:2.6rem;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  line-height:1.15;
+  transition:var(--transition);
+}
+
+.display__current.shrink{
+  font-size:1.8rem;
+}
+
+/* buttons grid */
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:12px;
+}
+
+.btn{
+  font-family:var(--font);
+  font-size:1.25rem;
+  font-weight:500;
+
+  padding:18px 0;
+  border-radius:var(--radius-sm);
+
+  border:1px solid var(--border);
+  background:var(--bg-glass);
+
+  color:var(--text-primary);
+  cursor:pointer;
+
+  transition:var(--transition);
+  user-select:none;
+  outline:none;
+
+  position:relative;
+}
+
+/* hover states */
+.btn:hover{
+  background:var(--bg-glass-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active{
+  background:var(--bg-glass-active);
+  transform: scale(0.97);
+}
+
+.btn:focus-visible{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-glow);
+}
+
+/* span 2 */
+.btn--wide{
+  grid-column: span 2;
+}
+
+/* operator */
+.btn--operator{
+  background:var(--operator-bg);
+  color:var(--operator-text);
+}
+.btn--operator:hover{
+  background:var(--operator-hover);
+}
+.btn--operator.active{
+  background:var(--accent);
+  color:#fff;
+}
+
+/* utility */
+.btn--utility{
+  background:var(--utility-bg);
+  color:var(--utility-text);
+}
+.btn--utility:hover{
+  background:var(--utility-hover);
+}
+
+/* equals */
+.btn--equals{
+  background: linear-gradient(135deg,var(--equals-from),var(--equals-to));
+  color:#fff;
+  font-weight:600;
+  border:none;
+}
+
+.btn--equals:hover{
+  transform: translateY(-2px);
+}
+.btn--equals:active{
+  transform: scale(0.97);
+}
+
+/* error */
+.display.error{
+  background: rgba(255,107,107,0.1);
+  border-color: rgba(255,107,107,0.3);
+  animation: shake 0.4s ease;
+}
+
+.display.error .display__current{
+  color:var(--utility-text);
+}
+
+@keyframes shake{
+  0%,100%{ transform: translateX(0);}
+  20%{ transform: translateX(-6px);}
+  40%{ transform: translateX(6px);}
+  60%{ transform: translateX(-4px);}
+  80%{ transform: translateX(4px);}
+}
+
+/* footer hint */
+.hint{
+  margin-top:16px;
+  text-align:center;
+
+  font-size:0.75rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+
+  color:var(--text-muted);
+}
+
+/* responsive */
+@media (max-width:480px){
+  body{
+    padding:16px;
+    align-items:flex-end;
+  }
+
+  .calculator{
+    padding:16px;
+    border-radius:var(--radius-md);
+  }
+
+  .display{
+    padding:16px;
+    min-height:88px;
+  }
+
+  .display__current{
+    font-size:2.2rem;
+  }
+
+  .buttons{ gap:10px; }
+
+  .btn{
+    padding:16px 0;
+    font-size:1.15rem;
+  }
+}
+
+@media (max-width:340px){
+  .btn{
+    font-size:1rem;
+    padding:14px 0;
+  }
+
+  .display__current{
+    font-size:1.8rem;
+  }
+}
+
+/* reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:0.01ms !important;
+    transition-duration:0.01ms !important;
+  }
+}
